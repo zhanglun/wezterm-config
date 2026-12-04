@@ -314,21 +314,14 @@ export function roomDetails(W, H, g, night, weather) {
     div().absolute().left(Math.max(g.zoneX + 98, W - 204)).top(93).w(8).h(13).bg("#e0b43d").border_1().border_color("#76543b"),
     div().absolute().left(Math.max(g.zoneX + 112, W - 190)).top(98).w(10).h(8).bg("#3d8be0").border_1().border_color("#2b5f9c"),
     div().absolute().left(Math.max(g.zoneX + 132, W - 170)).top(90).w(7).h(16).bg("#e05252").border_1().border_color("#76543b"),
-    // The lounge wall gets two larger shapes so it reads as a real room, not a backdrop.
+    // Clock on the lounge wall.
     ...(() => {
       const clockX = Math.max(12, Math.min(W - 44, g.couchX + 30 * P));
-      const radiatorX = Math.max(12, Math.min(W - 108, g.couchX - 10 * P));
       return [
         div().absolute().left(clockX).top(116).size(30).rounded_full()
           .bg(night ? "#39465d" : "#e6d8b8").border_2().border_color(night ? "#8495b0" : "#76543b")
           .child(div().absolute().left(13).top(4).w(2).h(10).bg(night ? "#dbe5f0" : "#5b4634"))
           .child(div().absolute().left(14).top(13).w(8).h(2).bg(night ? "#dbe5f0" : "#5b4634")),
-        div().absolute().left(radiatorX).top(floor - 28 * P).w(92).h(16)
-          .bg(night ? "#4a596d" : "#b56f4f").border_2().border_color(night ? "#7084a2" : "#704733"),
-        ...Array.from({ length: 7 }, (_, k) => div().absolute().left(radiatorX + 8 + k * 12).top(floor - 25 * P)
-          .w(3).h(10).bg(night ? "#71829a" : "#d08c64")),
-        div().absolute().left(radiatorX + 6).top(floor - 12 * P).w(80).h(P)
-          .bg(night ? "#30353e" : "#795638").opacity(0.32),
       ];
     })(),
     // Rain/blue reflection stays at the glass side; warm room lights counter it.

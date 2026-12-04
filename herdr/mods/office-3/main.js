@@ -382,13 +382,13 @@ export default class Office extends View {
     const gap = 18 * P;
     const doorW = 16 * P;
     const kitchen = A.COUNTER_SPRITE.frame.width * P + gap + A.COOLER_SPRITE.frame.width * P + 22 * P + A.COUCH_SPRITE.frame.width * P + 6 * P + A.PLANT_SPRITE.frame.width * P;
-    const fixedRoom = doorW + 20 + A.PLANT_SPRITE.frame.width * P + 10 + 50 + kitchen;
+    // Pin the door to the left wall; desk count must not move the wall fixtures.
+    const doorX = Math.max(8, Math.min(48, W - doorW - 8));
+    const fixedRoom = doorX + doorW + 20 + A.PLANT_SPRITE.frame.width * P + 10 + 50 + kitchen + 8;
     const available = Math.max(0, W - fixedRoom - laneSlots * baseSlot);
     const slot = baseSlot + Math.min(Math.floor(available / laneSlots), 22);
     const desksW = laneSlots * slot;
-    const loungeGap = Math.max(0, W - fixedRoom - desksW);
-    // Pin the door to the left wall; desk count must not move the wall fixtures.
-    const doorX = Math.max(8, Math.min(48, W - doorW - 8));
+    const loungeGap = Math.min(24 * P, Math.max(0, W - fixedRoom - desksW));
     const plantL = doorX + doorW + 20;
     const x0 = plantL + A.PLANT_SPRITE.frame.width * P + 10;
     const zoneX = x0 + desksW + 50;
