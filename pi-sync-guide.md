@@ -117,7 +117,16 @@
     }
   },
   "powerline": {
-    "separator": "dot"
+    "separator": "dot",
+    "customItems": [
+      {
+        "id": "plannotator-last",
+        "statusKey": "plannotator-last",
+        "position": "right",
+        "prefix": "",
+        "color": "accent"
+      }
+    ]
   },
   "packages": [
     "npm:pi-simplify",
@@ -203,6 +212,7 @@ extensions/herdr-agent-state.ts
 extensions/orca-agent-status.ts
 extensions/orca-prefill.ts
 extensions/orca-titlebar-spinner.ts
+extensions/statusline-actions.ts
 extensions/working-timer.ts
 extensions/zai-quota-normalizer.ts
 extensions/subagent/config.json
@@ -221,7 +231,19 @@ extensions/subagent/config.json
 ```text
 ~/.pi/agent/pi-statusline.json
 ~/.pi/agent/subagents.json
+~/.pi/agent/bin/pi-command-handler    # 状态栏点击动作的 tty 回写脚本
+~/Applications/PiCommand.app           # pi-command:// URL scheme handler（需本机重建，见下）
 ~/.pi/agent/desktop/custom.css   # 可选
+```
+
+`PiCommand.app` 让任意终端（Ghostty/iTerm2 等）点击状态栏 `pi-command://` 链接时能回填执行命令，由 `osacompile` 生成，目标设备需重建：
+
+```bash
+osacompile -o ~/Applications/PiCommand.app -e 'on open location theURL
+\tdo shell script "'$HOME'/.pi/agent/bin/pi-command-handler " & quoted form of theURL
+end open location'
+# 再用 PlistBuddy 给 Info.plist 加 CFBundleURLTypes（scheme: pi-command）、
+# lsregister -f 注册、swift 的 LSSetDefaultHandlerForURLScheme 设默认 handler
 ```
 
 本机 `pi-statusline.json` 的主要配置：

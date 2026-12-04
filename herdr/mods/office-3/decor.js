@@ -243,14 +243,6 @@ export function floorRunner(x, y, w) {
     ]);
 }
 
-export function ceilingLights(xs) {
-  return xs.flatMap((x, k) => [
-    div().absolute().left(x).top(5).w(1).h(10).bg("#80694f"),
-    div().absolute().left(x - 10).top(14).w(21).h(3).rounded(2).bg("#c5a66f"),
-    div().absolute().left(x - 15).top(17).w(31).h(12).rounded_full().bg(k % 2 ? "#ffe6a3" : "#fff1c2").opacity(0.11),
-  ]);
-}
-
 export function coffeeSteam(x, y) {
   return [0, 1].map((k) => div().absolute().left(x + k * 5).top(y - k * 3).text_size(10)
     .text_color("#fff8df").opacity(0.65).frames(["·", "~", " ", "~"], 1100 + k * 180));
@@ -275,12 +267,6 @@ export function roomDetails(W, H, g, night, weather) {
       .loop("opacity", { from: 0.35, to: 1, period: 1800 }),
     div().absolute().left(g.zoneX + 4 * P).top(floor - 20 * P).size(2 * P).rounded_full().bg("#e05252")
       .loop("opacity", { from: 0.35, to: 1, period: 1300 }),
-    // overhead cable rail, echoing the stainless window mullions
-    div().absolute().left(g.x0).top(30).w(Math.max(80, g.zoneX - g.x0 + 100)).h(2).bg("#59636c").opacity(0.8),
-    div().absolute().left(g.x0 + 34 * P).top(30).w(2).h(10).bg("#59636c"),
-    div().absolute().left(g.x0 + 34 * P - 8).top(39).w(18).h(2).rounded(1).bg(night ? "#e4bc72" : "#c5a66f").opacity(0.9),
-    div().absolute().left(g.x0 + 34 * P - 3).top(41).w(2).h(7).bg("#59636c").opacity(0.75),
-    div().absolute().left(g.x0 + 34 * P + 7).top(41).w(2).h(7).bg("#59636c").opacity(0.75),
     // A small shelf gives the long desk wall a human-scale visual anchor.
     div().absolute().left(g.x0 + 8 * P).top(floor - 39 * P).w(36 * P).h(2 * P).bg("#5b3d2a")
       .border_1().border_color("#9b6a45"),

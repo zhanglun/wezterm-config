@@ -375,21 +375,25 @@ export default class Office extends View {
     const P = Math.max(3, Math.min(5, Math.floor(H / 72)));
     const floorY = H - 30;
     const wallBottom = floorY - 14 * P;
-    const slot = DESK_FRAME.width * P;
+    const baseSlot = DESK_FRAME.width * P;
     const front = Math.min(deskCount, FRONT_ROW);
     const back = Math.max(0, deskCount - FRONT_ROW);
-    const desksW = Math.max(front, back ? back + 0.5 : 0) * slot;
+    const laneSlots = Math.max(front, back ? back + 0.5 : 0, 1);
     const gap = 18 * P;
     const doorW = 16 * P;
     const kitchen = A.COUNTER_SPRITE.frame.width * P + gap + A.COOLER_SPRITE.frame.width * P + 22 * P + A.COUCH_SPRITE.frame.width * P + 6 * P + A.PLANT_SPRITE.frame.width * P;
-    const room = doorW + 20 + A.PLANT_SPRITE.frame.width * P + 10 + desksW + 50 + kitchen;
+    const fixedRoom = doorW + 20 + A.PLANT_SPRITE.frame.width * P + 10 + 50 + kitchen;
+    const available = Math.max(0, W - fixedRoom - laneSlots * baseSlot);
+    const slot = baseSlot + Math.min(Math.floor(available / laneSlots), 22);
+    const desksW = laneSlots * slot;
+    const loungeGap = Math.max(0, W - fixedRoom - desksW);
     // Pin the door to the left wall; desk count must not move the wall fixtures.
     const doorX = Math.max(8, Math.min(48, W - doorW - 8));
     const plantL = doorX + doorW + 20;
     const x0 = plantL + A.PLANT_SPRITE.frame.width * P + 10;
     const zoneX = x0 + desksW + 50;
     const coolerX = zoneX + A.COUNTER_SPRITE.frame.width * P + gap;
-    const couchX = coolerX + A.COOLER_SPRITE.frame.width * P + 22 * P;
+    const couchX = coolerX + A.COOLER_SPRITE.frame.width * P + 22 * P + loungeGap;
     const deskPos = (i) => i < FRONT_ROW
       ? { x: x0 + i * slot, y: floorY, back: false }
       : { x: x0 + (i - FRONT_ROW) * slot + slot / 2, y: floorY - 10 * P, back: true };
@@ -649,7 +653,6 @@ export default class Office extends View {
       div().absolute().left(g.plantL - 12).top(24).w(2).h(wallBottom - 30).bg("#d1bd98").opacity(0.7),
       div().absolute().left(18).top(wallBottom - 36).w(Math.max(60, g.doorX - 6)).h(2).bg("#c4a77d").opacity(0.8),
       D.floorRunner(Math.max(24, g.doorX - 18), H - 25, Math.min(W - 48, zoneX - g.doorX + 210)),
-      ...D.ceilingLights([Math.max(90, g.doorX + 110), Math.round(W * 0.5), Math.min(W - 90, zoneX + 160)]),
       ...D.roomDetails(W, H, g, lightsDown(this.now.getHours(), this.weatherMeta), this.weather),
     ];
     for (let y = wallBottom + 12; y < H; y += 14) els.push(div().absolute().left(0).top(y).w(W).h(1).bg("#a5784d"));
